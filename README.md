@@ -229,6 +229,9 @@ The renderer explicitly queries the ranking container by ID rather than relying 
 ├── package.json                    # Test scripts and dev dependency
 ├── package-lock.json               # Locked dependencies
 ├── .gitignore
+├── DATA_AUDIT.md                   # Music data and YouTube metadata audit
+├── docs/audits/
+│   └── 2026-12-20-youtube-oembed.json # 201-video evidence snapshot
 ├── TEST_RESULTS.md                 # Historical validation record
 └── README.md                       # Project documentation
 ```
@@ -279,7 +282,8 @@ The test runner automatically starts and stops a temporary local HTTP server. Br
 | 2026-12-20 JavaScript syntax check | Passed against commit `f69b997` |
 | 2026-12-20 GitHub Pages and Vercel | Both returned HTTP 200; five HTML files, `script.js`, and `style.css` matched commit `f69b997` byte for byte |
 | 2026-12-20 browser regression rerun | Inconclusive: Chrome failed to launch in the current execution environment, before the browser assertions |
-| GitHub Actions test CI | Configured in [.github/workflows/test.yml](.github/workflows/test.yml). See [Website checks](https://github.com/dominickim77-ui/90-S-HIPHOP-BEST-TOP10/actions/workflows/test.yml) for actual run results. |
+| GitHub Actions test CI | Passed on the [main workflow run](https://github.com/dominickim77-ui/90-S-HIPHOP-BEST-TOP10/actions/runs/50600571965) for commit `1e70e06`. See [Website checks](https://github.com/dominickim77-ui/90-S-HIPHOP-BEST-TOP10/actions/workflows/test.yml) for current run results. |
+| 2026-12-20 YouTube metadata audit | 201/201 unique video ID lookups returned HTTP 200; 15 title/artist text-matching review candidates. See [DATA_AUDIT.md](DATA_AUDIT.md) for evidence and limitations. |
 
 GitHub Actions runs the existing syntax and browser regression checks on pull requests targeting `main`, pushes to `main`, and manual dispatches. The workflow uses Node.js 22, locked npm dependencies, Linux Chromium and read-only repository permissions. Deployment jobs and test CI are separate.
 
@@ -312,7 +316,7 @@ My first vibe coding project provided hands-on experience with:
 Potential future improvements (not implemented):
 
 - Monitor GitHub Actions browser regression results and address failures before new releases.
-- Audit track metadata, year assignments, and YouTube links.
+- Continue the [editorial review](DATA_AUDIT.md) of recording versions, release-year assignments, and YouTube availability; 201 metadata lookups passed on 2026-12-20.
 - Add search, artist information, album artwork with appropriate permissions, and optional favorites.
 - Capture verified desktop and mobile screenshots for the portfolio.
 - Consider an initial tagged release after verification.
