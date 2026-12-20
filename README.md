@@ -221,6 +221,9 @@ The renderer explicitly queries the ranking container by ID rather than relying 
 ├── images/
 │   ├── 90s_background_image_16_9.png
 │   └── 90s_background_image_9_16.png
+├── .github/
+│   └── workflows/
+│       └── test.yml               # Automated website checks
 ├── tests/
 │   └── browser.test.cjs            # Browser regression tests
 ├── package.json                    # Test scripts and dev dependency
@@ -276,7 +279,9 @@ The test runner automatically starts and stops a temporary local HTTP server. Br
 | 2026-12-20 JavaScript syntax check | Passed against commit `f69b997` |
 | 2026-12-20 GitHub Pages and Vercel | Both returned HTTP 200; five HTML files, `script.js`, and `style.css` matched commit `f69b997` byte for byte |
 | 2026-12-20 browser regression rerun | Inconclusive: Chrome failed to launch in the current execution environment, before the browser assertions |
-| GitHub Actions test CI | Not configured in the inspected repository tree; Pages deployment history is not a substitute for browser test CI |
+| GitHub Actions test CI | Configured in [.github/workflows/test.yml](.github/workflows/test.yml). See [Website checks](https://github.com/dominickim77-ui/90-S-HIPHOP-BEST-TOP10/actions/workflows/test.yml) for actual run results. |
+
+GitHub Actions runs the existing syntax and browser regression checks on pull requests targeting `main`, pushes to `main`, and manual dispatches. The workflow uses Node.js 22, locked npm dependencies, Linux Chromium and read-only repository permissions. Deployment jobs and test CI are separate.
 
 The latest deployment comparison validates the served source files, not the visual appearance, accessibility compliance, all interactive behavior, or YouTube playback. Historical test results do not certify every later environment.
 
@@ -306,7 +311,7 @@ My first vibe coding project provided hands-on experience with:
 
 Potential future improvements (not implemented):
 
-- Restore GitHub Actions browser test CI and confirm a successful remote run.
+- Monitor GitHub Actions browser regression results and address failures before new releases.
 - Audit track metadata, year assignments, and YouTube links.
 - Add search, artist information, album artwork with appropriate permissions, and optional favorites.
 - Capture verified desktop and mobile screenshots for the portfolio.
