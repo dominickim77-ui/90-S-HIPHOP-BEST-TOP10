@@ -14,7 +14,9 @@ A personal, static music archive exploring 1990–1999, built as my first websit
 
 ### English
 
-This is the very first website I created while learning vibe coding.
+About a week into learning vibe coding, I built my first website. I was new to HTML, CSS, and JavaScript. I wrote the code line by line and kept checking the page to see what each change did.
+
+Choose **East Side** or **West Side**, then pick a year from 1990 to 1999. I used JavaScript to show my ten picks for that coast and year without a separate backend.
 
 The design is inspired by the early days of the internet, when websites were simple, experimental, and full of personality. Revisiting my memories of the 1990s, I selected music from a time when hip-hop was becoming a powerful cultural movement and a soundtrack to my life.
 
@@ -26,7 +28,9 @@ These are personal editorial choices, shaped by my own experiences, memories, an
 
 ### 한국어
 
-바이브 코딩(Vibe Coding)을 공부하며 처음으로 만든 웹사이트입니다.
+바이브 코딩을 배우기 시작한 지 일주일쯤 됐을 때 만든 제 첫 웹사이트입니다. HTML, CSS, JavaScript를 처음 접하고 코드 한 줄을 쓸 때마다 화면이 달라지는 모습이 신기했습니다. 좋아하는 음악을 직접 고르고 한 줄씩 코드를 써서 완성한 첫 작업이라 제게 특별한 의미가 있습니다.
+
+**East Side** 또는 **West Side**에서 1990년부터 1999년 사이의 연도를 골라 보세요. 별도 백엔드 없이 JavaScript로 지역과 연도에 맞는 추천곡 10개를 보여주도록 만들었습니다.
 
 인터넷이 대중화되기 시작하고 웹페이지가 하나둘 등장하던 초기의 모습을 떠올리며 디자인했습니다. 1990년대 힙합이 뜨거운 문화적 흐름으로 성장하던 시절, 제가 직접 즐겨 들었던 음악과 그때의 기억을 떠올리며 곡들을 선별했습니다.
 
@@ -275,6 +279,10 @@ npm test
 The test runner automatically starts and stops a temporary local HTTP server. Browser checks cover all five pages and local resource requests, every year/collection, repeat selection, the 20 Essential links, the 200-entry dataset and video ID shapes, keyboard selection, literal title rendering, and narrow 320px/375px layouts. They also exercise the previous legacy `window.ranking` failure condition.
 
 ## 08. Quality and verification | 검증 기록
+
+**2026-12-30 · GitHub Pages** — East Side와 West Side에서 1990~1999년을 각각 선택했습니다. 20개 목록 모두 선택한 연도와 곡 링크 10개를 표시했습니다. 별도 TOP 10 페이지에는 동부와 서부를 합쳐 20개가 표시됐습니다. 선곡은 목록 간에 겹칠 수 있으며, 이번 점검에서는 외부 영상 재생 여부를 확인하지 않았습니다.
+
+All 20 coast and year combinations displayed the selected year and ten track links each. The separate TOP 10 page displayed 20 links across both coasts. Counts include repeat selections. This check did not test video playback.
 
 | Check | Recorded result |
 | --- | --- |
